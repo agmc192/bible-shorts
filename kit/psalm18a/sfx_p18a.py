@@ -1,0 +1,51 @@
+import sys
+sys.path.insert(0, "/home/claude"); sys.path.insert(0, "/home/claude/psalm18a")
+from sfxlib import load
+S = load("18a")
+import render_p18a as P
+pl, w = S.place, S
+pl(w.hit(55, 28, 1.2), 0.1, 0.35)
+pl(w.water(P.B2, 0.5) if hasattr(w, "water") and False else w.wind(P.B2, 250, 0.4), 0.0, 0.12)
+pl(w.drips(1.5) if False else w.ping(), P.T_RESCUE - 0.05, 0.12)
+pl(w.hit(60, 30, 1.0), P.T_RESCUE - 0.02, 0.3)
+# title, heading, love
+pl(w.whoosh(0.5, 400, 5000, 0.85), P.B2 - 0.35, 0.35)
+pl(w.chime(392, 1.8), P.T_PSALM, 0.14)
+pl(w.drone(P.T_AFFECTION - P.B2), P.B2, 0.12)
+pl(w.thump(0.4), P.T_SAUL - 0.03, 0.3)
+pl(w.swell(1.8, 60), P.T_LOVE - 0.4, 0.25)
+pl(w.chime(523, 2.2), P.T_LOVE, 0.16)
+# erchamkha
+pl(w.whoosh(0.5, 400, 5000, 0.85), P.B3 - 0.35, 0.35)
+pl(w.drone(P.B4 - P.B3), P.B3, 0.16)
+pl(w.riser(1.2), P.T_ERCH - 1.2, 0.3)
+pl(w.hit(70, 34, 1.4), P.T_ERCH - 0.02, 0.8)
+pl(w.chime(440, 2.2), P.T_ERCH, 0.25)
+pl(w.heartbeat(1.6) if False else w.sparkle(1.0), P.T_COMPASSION - 0.3, 0.15)
+# story
+pl(w.whoosh(0.5, 400, 5000, 0.85), P.B4 - 0.35, 0.35)
+pl(w.drone(P.T_BOWED - P.B4), P.B4, 0.18)
+pl(w.groan(1.2), P.T_CORDS - 0.1, 0.25)
+pl(w.hit(60, 30, 0.8), P.T_CRIED - 0.02, 0.3)
+pl(w.chime(659, 1.6), P.T_HEARD, 0.14)
+pl(w.thunder(2.4), P.T_EARTH - 0.2, 0.5)
+pl(w.riser(1.2), P.T_CAME - 1.2, 0.3)
+pl(w.hit(70, 34, 1.4), P.T_CAME - 0.02, 0.6)
+pl(w.swell(1.6, 60), P.T_REACHED - 0.3, 0.25)
+pl(w.whoosh(0.9, 200, 2000, 0.6), P.T_DREW - 0.1, 0.3)
+# delighted
+pl(w.whoosh(0.5, 400, 5000, 0.85), P.B5 - 0.35, 0.35)
+pl(w.pad(P.B6 - P.B5, (261.6, 329.6, 392, 523.3)), P.B5, 0.12)
+pl(w.hit(65, 30, 1.6), P.T_DELIGHTED1 - 0.02, 0.5)
+pl(w.chime(659, 2.6), P.T_DELIGHTED1, 0.22)
+pl(w.sparkle(1.0), P.T_DELIGHTED1 + 0.1, 0.15)
+# close
+pl(w.whoosh(0.5, 400, 5000, 0.85), P.B6 - 0.35, 0.35)
+pl(w.pad(P.DUR - P.B6, (261.6, 329.6, 392, 523.3)), P.B6, 0.13)
+pl(w.quill(0.6), P.T_PLAINLY, 0.25)
+pl(w.hit(55, 32, 1.4), P.T_NOT - 0.02, 0.4)
+pl(w.chime(523, 3.0), P.T_NOT, 0.2)
+pl(w.hit(50, 30, 1.6), P.T_DELIGHTED2 - 0.02, 0.45)
+pl(w.chime(392, 3.0), P.T_DELIGHTED2, 0.3)
+pl(w.chime(587, 2.8), P.T_DELIGHTED2 + 0.03, 0.18)
+S.write("/home/claude/psalm18a/sfx.wav")
